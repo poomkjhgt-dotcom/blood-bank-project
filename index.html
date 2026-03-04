@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Bank System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+    <div class="login-card">
+        <h2>เข้าสู่ระบบ</h2>
+        <input type="text" id="username" placeholder="กรอกชื่อของคุณ">
+
+        <select id="role">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <button class="btn-blue" onclick="login()">เข้าสู่ระบบ</button>
+    </div>
+</div>
+
+<!-- MAIN APP (ซ่อนไว้ตั้งแต่ต้นด้วย inline style กันพลาด) -->
+<div id="app" style="display:none;">
+
+    <div class="navbar">
+        <h3>Blood Bank System</h3>
+        <div>
+            <span id="currentUser"></span>
+            <button class="btn-gray" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>สต๊อกเลือด</h3>
+            <div id="stockDisplay" class="stock-box"></div>
+        </div>
+
+        <div id="userPanel" style="display:none;">
+            <div class="card">
+                <h3>ทำรายการ</h3>
+
+                <select id="bloodType">
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="O">O</option>
+                    <option value="AB">AB</option>
+                </select>
+
+                <button class="btn-blue" onclick="createRequest('donate')">บริจาคเลือด</button>
+                <button class="btn-red" onclick="createRequest('receive')">ขอรับเลือด</button>
+            </div>
+        </div>
+
+        <div id="adminPanel" style="display:none;">
+
+            <div class="card">
+                <h3>จัดการสต๊อกเลือด</h3>
+                <div id="adminStockControl"></div>
+            </div>
+
+            <div class="card">
+                <h3>อนุมัติคำขอทั้งหมด</h3>
+                <button class="btn-blue" onclick="approveAll()">ยืนยันทั้งหมด</button>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h3>รายการคำขอ</h3>
+            <div id="requestList"></div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#f5f7fa,#e4ecf7);
+}
+
+/* ================= LOGIN ================= */
+
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#b30000,#ff4d4d);
+}
+
+.login-card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    width:350px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+    animation:fadeUp 0.6s ease;
+}
+
+.login-card h2{
+    margin-bottom:20px;
+    text-align:center;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:12px;
+    border:1px solid #ddd;
+    transition:0.3s;
+}
+
+input:focus,select:focus{
+    outline:none;
+    border-color:#007bff;
+    box-shadow:0 0 10px rgba(0,123,255,0.3);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    background:linear-gradient(90deg,#b30000,#ff4d4d);
+    padding:18px 40px;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 6px 25px rgba(0,0,0,0.15);
+}
+
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    transition:0.3s;
+    animation:fadeUp 0.5s ease;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* ================= BUTTON ================= */
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    font-weight:500;
+}
+
+.btn-blue{
+    background:linear-gradient(135deg,#007bff,#00c6ff);
+    color:white;
+}
+
+.btn-blue:hover{
+    transform:scale(1.05);
+    box-shadow:0 6px 20px rgba(0,123,255,0.4);
+}
+
+.btn-red{
+    background:linear-gradient(135deg,#b30000,#ff4d4d);
+    color:white;
+}
+
+.btn-red:hover{
+    transform:scale(1.05);
+    box-shadow:0 6px 20px rgba(179,0,0,0.4);
+}
+
+.btn-gray{
+    background:#e0e0e0;
+}
+
+/* ================= STOCK ================= */
+
+.stock-box{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.stock{
+    flex:1;
+    padding:20px;
+    border-radius:16px;
+    text-align:center;
+    background:#f8fbff;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.stock:hover{
+    transform:translateY(-5px);
+}
+
+/* ================= REQUEST ================= */
+
+.request-card{
+    color:white;
+    border-radius:18px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.donate{
+    background:linear-gradient(135deg,#007bff,#00c6ff);
+}
+
+.receive{
+    background:linear-gradient(135deg,#cc0000,#ff4d4d);
+}
+
+/* ================= ADMIN STOCK ================= */
+
+.admin-stock-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:12px 0;
+    padding:15px;
+    background:white;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.05);
+}
+
+.admin-stock-row div{
+    display:flex;
+    gap:10px;
+}
+
+/* ================= UTILITY ================= */
+
+.hidden{
+    display:none;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+
+    .stock-box{
+        flex-direction:column;
+    }
+
+    .admin-stock-row{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+}
